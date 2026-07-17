@@ -1,11 +1,40 @@
+export type ProjectVideo = {
+  src: string;
+  title?: string;
+};
+
 export type Project = {
   title: string;
   description: string;
   tags: string[];
   type: "physical" | "digital";
   images?: string[];
-  videos?: string[];
+  videos?: ProjectVideo[];
   github?: string | null;
   live?: string | null;
   gradient: string;
 };
+
+function getYouTubeId(url: string): string | null {
+  const patterns = [
+    /youtube\.com\/watch\?v=([^&]+)/,
+    /youtu\.be\/([^?&]+)/,
+    /youtube\.com\/embed\/([^?&]+)/,
+  ];
+
+  for (const pattern of patterns) {
+    const match = url.match(pattern);
+    if (match?.[1]) return match[1];
+  }
+
+  return null;
+}
+
+export function getYouTubeEmbedUrl(url: string): string | null {
+  const id = getYouTubeId(url);
+  return id ? `https://www.youtube.com/embed/${id}` : null;
+}
+
+export function isYouTubeUrl(url: string): boolean {
+  return getYouTubeId(url) !== null;
+}

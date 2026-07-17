@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect } from "react";
 import type { Project } from "@/types/project";
+import { getYouTubeEmbedUrl } from "@/types/project";
 
 interface ProjectModalProps {
   project: Project;
@@ -93,24 +94,39 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 Videos
               </h4>
               <div className="grid gap-4">
-                {videos.map((video, index) => (
-                  <div
-                    key={video}
-                    className="overflow-hidden rounded-xl border border-border bg-surface-elevated"
-                  >
-                    <video
-                      src={video}
-                      controls
-                      playsInline
-                      className="aspect-video w-full bg-black"
+                {videos.map((video, index) => {
+                  const embedUrl = getYouTubeEmbedUrl(video.src);
+
+                  return (
+                    <div
+                      key={`${video.src}-${index}`}
+                      className="overflow-hidden rounded-xl border border-border bg-surface-elevated"
                     >
-                      Your browser does not support video playback.
-                    </video>
-                    <p className="px-4 py-2 text-xs text-text-muted">
-                      Video {index + 1}
-                    </p>
-                  </div>
-                ))}
+                      {embedUrl ? (
+                        <iframe
+                          src={embedUrl}
+                          title={video.title ?? `${project.title} video ${index + 1}`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="aspect-video w-full bg-black"
+                        />
+                      ) : (
+                        <video
+                          src={video.src}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="aspect-video w-full bg-black"
+                        >
+                          Your browser does not support video playback.
+                        </video>
+                      )}
+                      <p className="px-4 py-2 text-xs text-text-muted">
+                        {video.title ?? `Video ${index + 1}`}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

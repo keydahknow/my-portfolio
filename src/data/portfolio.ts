@@ -60,10 +60,19 @@ export const projects: Project[] = [
     tags: ["Godot", "GDScript", "Trinidad and Tobago"],
     type: "digital",
     images: [
-      "/projects/heritage-guardians/photo-1.svg",
-      "/projects/heritage-guardians/photo-2.svg",
+      "/projects/heritage-guardians/pero_grenade.jpg",
+      "/projects/heritage-guardians/lagahoo.jpg",
     ],
-    videos: ["/projects/heritage-guardians/demo.mp4"],
+    videos: [
+      {
+        src: "/projects/heritage-guardians/art_development1.mp4",
+        title: "Art Development",
+      },
+      {
+        src: "/projects/heritage-guardians/live_demo.mp4",
+        title: "Hackathon presentation",
+      },
+    ],
     live: "https://keydahknow.itch.io/heritage-guardians",
     gradient: "from-violet-500/20 to-purple-500/20",
   },
