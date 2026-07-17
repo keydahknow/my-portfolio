@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#18181b"/>
+  <rect x="40" y="40" width="720" height="520" rx="12" fill="#27272a" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="400" y="280" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#a1a1aa">Replace photo-2</text>
+  <text x="400" y="320" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#71717a">Heritage Guardians screenshot</text>
+</svg>
